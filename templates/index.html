@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>License Plate Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">🚗 License Plate Detection</h1>
+
+        <form method="POST" enctype="multipart/form-data" class="upload-form">
+            <input type="file" name="image" accept="image/*" id="file-upload" required>
+            <label for="file-upload" class="custom-file-upload" id="file-label">📁 เลือกไฟล์ภาพ</label>
+            <span id="file-name" class="file-name"></span>
+            <button type="submit">🔍 ตรวจจับป้ายทะเบียน</button>
+        </form>
+
+        {% if plate_text %}
+            <div class="result-box">📌 ป้ายทะเบียน: {{ plate_text }}</div>
+        {% endif %}
+
+        {% if result_img %}
+            <h2 class="subtitle">🖼️ ผลลัพธ์การตรวจจับ</h2>
+            <img src="/{{ result_img }}" alt="result">
+        {% endif %}
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('file-upload');
+        const fileName = document.getElementById('file-name');
+        const fileLabel = document.getElementById('file-label');
+
+        fileInput.addEventListener('change', function () {
+            if (fileInput.files.length > 0) {
+                const name = fileInput.files[0].name;
+                fileName.textContent = '📄 ' + name;
+                fileLabel.textContent = '📁 เปลี่ยนไฟล์ภาพ';
+            } else {
+                fileName.textContent = '';
+                fileLabel.textContent = '📁 เลือกไฟล์ภาพ';
+            }
+        });
+    </script>
+</body>
+</html>

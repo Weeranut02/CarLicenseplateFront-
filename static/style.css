@@ -1,0 +1,108 @@
+body {
+    font-family: 'Kanit', sans-serif;
+    background: #f5f7fa;
+    color: #333;
+    text-align: center;
+    padding: 2rem;
+}
+
+.container {
+    background: white;
+    padding: 2rem;
+    max-width: 650px;
+    margin: auto;
+    border-radius: 16px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    transition: box-shadow 0.3s;
+}
+.container:hover {
+    box-shadow: 0 0 25px rgba(0,0,0,0.15);
+}
+
+.title {
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: #2c3e50;
+}
+
+.subtitle {
+    margin-top: 2rem;
+    font-size: 1.3rem;
+    color: #2c3e50;
+}
+
+.result-box {
+    margin-top: 1.5rem;
+    background-color: #f0e6ff;
+    border: 2px dashed #9b59b6;
+    padding: 1rem;
+    font-size: 1.1rem;
+    display: inline-block;
+    border-radius: 12px;
+    color: #6c3483;
+}
+
+.upload-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.custom-file-upload {
+    padding: 0.6rem 1.2rem;
+    background: #ecf0f1;
+    border: 2px solid #bdc3c7;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.custom-file-upload:hover {
+    background: #dcdde1;
+}
+
+button {
+    padding: 0.6rem 1.8rem;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+button:hover {
+    background: #0056b3;
+}
+
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+img {
+    max-width: 100%;
+    border-radius: 12px;
+    margin-top: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+img:hover {
+    transform: scale(1.02);
+}
+
+.file-name {
+    font-size: 0.95rem;
+    color: #555;
+    margin-top: -0.5rem;
+    margin-bottom: 0.5rem;
+}
+
